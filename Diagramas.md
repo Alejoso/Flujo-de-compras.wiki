@@ -4,3 +4,4 @@
 
 # Diagrama de clases
 <img alt="Digrama de clases flujo de compra - Página 1 (1)" src="https://github.com/user-attachments/assets/c699e0c9-dddf-4369-89f9-d144610f362b" />
+
