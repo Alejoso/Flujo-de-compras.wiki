@@ -25,35 +25,6 @@ Este sistema digitaliza y automatiza el proceso de cotización entre técnicos d
 | [Documentación](./Documentacion) | Documentación técnica y funcional |
 | [Guía de Estilo de Programación](./Guía-de-Estilo-de-Programación) | Convenciones de código del proyecto |
 | [Reglas de Programación](./Reglas-de-Programación) | Reglas y buenas prácticas del equipo |
- 
----
- 
-## Entidades Principales
- 
-| Entidad | Descripción |
-|---------|-------------|
-| `Proyecto` | Agrupa cotizaciones y facturas; tiene costo total |
-| `Cotizacion` | Creada por un técnico, tiene versiones y estados |
-| `VersionCotizacion` | Cada iteración de una cotización con sus materiales |
-| `Factura` | Generada por proveedor, procesada por OCR |
-| `MaterialFactura` | Ítems extraídos de la factura (precio, cantidad, tipo) |
-| `TipoMaterial` | Categorización del material con su tipo y unidad |
-| `Usuario` | Puede ser `admin` o `tecnico` |
- 
-> Ver modelo completo en [Diagramas](./Diagramas)
- 
----
- 
-## Estados de una Factura
- 
-```
-OCR crea la factura → [¿Está bien la información?]
-                            ↓ Si         ↓ No
-                        Acentado    EditadoAdmin
-```
- 
-> **Solo las facturas `Acentadas` se suman al costo total del proyecto.**
- 
 ---
  
 ## Stack Tecnológico
