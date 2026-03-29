@@ -4,6 +4,7 @@
 background: linear-gradient(135deg, #0A0A0A 0%, #0F2A1F 50%, #0A0A0A 100%);
 
 **Mas colores**
+```css
 :root {
     --primary: #FFD700;
     --primary-dark: #FFC107;
@@ -26,3 +27,4 @@ background: linear-gradient(135deg, #0A0A0A 0%, #0F2A1F 50%, #0A0A0A 100%);
     --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
     --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
+```
