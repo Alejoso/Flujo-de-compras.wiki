@@ -1,4 +1,4 @@
-# Flujo de Cotización y Facturación — Wiki del Proyecto
+# Flujo de Cotización y Facturación (Compra)
  
 > Sistema de gestión de cotizaciones, facturas y materiales para proyectos de construcción/obra. Automatiza el flujo desde la solicitud del técnico hasta la generación de estadísticas de valor mediante OCR.
  
