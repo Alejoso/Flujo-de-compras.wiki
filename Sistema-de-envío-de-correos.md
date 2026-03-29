@@ -41,5 +41,10 @@ Aquí está el template que el correo va a utilizar. Se encuentra en la carpeta 
 - Definimos en `config/mail.php` un ``from`` global. De este modo, no hay que especificar nada en la función ``envelope`` y se va a utilizar el from por defecto del env.
 - Se tuvo que configurar el archivo ``config/app.php`` para ajustar la zona horaria `'timezone' => 'America/Bogota',` 
 
+# Documentación de Laravel
+- [Laravel Resend config](https://laravel.com/docs/12.x/mail#resend-driver)
+- [Laravel writing mailables](https://laravel.com/docs/12.x/mail#writing-mailables)
+- [Laravel sending-mail](https://laravel.com/docs/12.x/mail#sending-mail)
 
-
+# Consultar disponibilidad de Resend
+- [Resend status](https://resend-status.com/)
