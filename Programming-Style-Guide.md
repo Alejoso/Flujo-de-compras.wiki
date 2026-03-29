@@ -125,28 +125,7 @@ Rules
 
 ---
 
-# 4. Comments and Documentation
-
-Each file must include an initial comment with the author of the code.
-
-Example:
-
-```php
-/**
- * Author: Student Name
- * Description: Controller responsible for managing products
- */
-```
-
-It is also recommended to document:
-
-- important functions
-- complex logic
-- design decisions
-
----
-
-# 5. Indentation Rules
+# 4. Indentation Rules
 
 The project follows these indentation rules:
 
@@ -165,7 +144,7 @@ public function about()
 
 ---
 
-# 6. Import Rules (Use Statements)
+# 5. Import Rules (Use Statements)
 
 All PHP imports should be declared at the top of the file using `use`.
 
@@ -185,7 +164,7 @@ Rules:
 
 --- 
 
-# 7. Development Principles
+# 6. Development Principles
 
 During development the following principles should be applied.
 
