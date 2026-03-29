@@ -1,3 +1,6 @@
+# Links a la documentacion especifica:
+- [text](url)
+
 # Colors
 
 **Color verde del gradiente:**
