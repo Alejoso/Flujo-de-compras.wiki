@@ -20,7 +20,7 @@ Este sistema digitaliza y automatiza el proceso de cotización entre técnicos d
 | Página | Descripción |
 |--------|-------------|
 | [Home](./Home) | Esta página — visión general del proyecto |
-| [Branching Strategy](./Branching-Strategy) | Estrategia de ramas Git para el equipo |
+| [Estrategia de Ramificación (Workflow)](./Estrategia-de-Ramificación-(Workflow)) | Estrategia de ramas Git para el equipo |
 | [Diagramas](./Diagramas) | Diagramas de flujo, clases y estados |
 | [Documentación](./Documentacion) | Documentación técnica y funcional |
 | [Guía de Estilo de Programación](./Guía-de-Estilo-de-Programación) | Convenciones de código del proyecto |
