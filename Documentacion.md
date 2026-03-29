@@ -1,5 +1,5 @@
 # Links a la documentación específica:
-- [Sistema-de-envío-de-correos](Sistema-de-envío-de-correos)
+- [Sistema de envío de correos](Sistema-de-envío-de-correos)
 
 # Colors
 
