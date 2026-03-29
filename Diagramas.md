@@ -7,8 +7,9 @@
 <img width="2176" height="600" alt="image" src="https://github.com/user-attachments/assets/45815e87-8f3a-4843-bac9-e136606c04e1" />
 
 # Diagrama de clases
+<img alt="Digrama de clases flujo de compra - Página 1 (2)" src="https://github.com/user-attachments/assets/1313db67-3166-4a5e-83ad-acb9a64cef06" />
 
-[Link](https://lucid.app/lucidchart/92e41e05-b314-4e6c-ac44-dafeeef584a7/edit?viewport_loc=161%2C12%2C4268%2C2070%2C0_0&invitationId=inv_df7c0906-c6fa-416a-846f-583abf8386ac)
+[D.C](https://lucid.app/lucidchart/92e41e05-b314-4e6c-ac44-dafeeef584a7/edit?viewport_loc=161%2C12%2C4268%2C2070%2C0_0&invitationId=inv_df7c0906-c6fa-416a-846f-583abf8386ac)
 
 # Diagrama de estados
 
