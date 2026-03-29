@@ -28,24 +28,6 @@ Este sistema digitaliza y automatiza el proceso de cotización entre técnicos d
  
 ---
  
-## Flujo General del Proceso
- 
-El proceso tiene tres actores principales: **Técnico**, **Simón (Admin)** y **Proveedor**.
- 
-```
-Técnico         →  Llena formulario de cotización
-Simón           →  Revisa, hace cambios y envía al proveedor
-                   ↺  Si hay cambios → repite revisión
-Proveedor       →  Genera factura
-Simón           →  Descarga factura → OCR → Valida extracción
-                   ↺  Si no está bien → edita manualmente
-                   ✓  Si está bien → genera estadísticos de valor
-```
- 
-> Ver diagrama completo en [Diagramas](./Diagramas)
- 
----
- 
 ## Entidades Principales
  
 | Entidad | Descripción |
@@ -59,22 +41,6 @@ Simón           →  Descarga factura → OCR → Valida extracción
 | `Usuario` | Puede ser `admin` o `tecnico` |
  
 > Ver modelo completo en [Diagramas](./Diagramas)
- 
----
- 
-## Estados de una Cotización
- 
-```
-Tecnico → [¿Cambios?] → TecnicoEditada
-                ↓ No
-           Pendiente → [¿Cambios?] → AdminEditada
-                ↓ No
-           En Proceso → [Respuesta proveedor]
-                ↓ Exitosa          ↓ No exitosa
-           Facturado          [¿Se cancela?]
-                                ↓ Si     ↓ No
-                           Cancelada  AdminEditada
-```
  
 ---
  
