@@ -184,7 +184,7 @@ Instead, both should depend on abstractions (e.g., interfaces).
 
 ---
 
-# 8. Commit Best Practices
+# 7. Commit Best Practices
 
 Commits should clearly describe the changes made so that anyone reading the history can understand what was done and why.
 
