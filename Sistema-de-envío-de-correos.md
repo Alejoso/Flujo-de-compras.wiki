@@ -22,6 +22,7 @@ Clase que encapsula toda la lógica del correo. Aquí se definen tres métodos c
 - attachments -> Se define el archivo que va a ir adjunto en el correo.
 
 ## 3. Template Blade
+Aquí está el template que el correo va a utilizar. Se encuentra en la carpeta `views/components/mail`
 
 | Componente | Responsabilidad |
 |---|---|
@@ -33,3 +34,12 @@ Clase que encapsula toda la lógica del correo. Aquí se definen tres métodos c
 | `notification.blade.php` | Es donde se unifican todas las vistas anteriores. Es aquí donde se usa `$viewData` y se modifican los textos del correo |
 
 # Configuracion realizada
+- Se hace el siguiente comando para instalar los drives de Resend `composer require resend/resend-php`
+- Se añadió la API key de Resend al env *RESEND_API_KEY=* (variable de entorno)
+- Se configuró `MAIL_MAILER` para que el servicio por defecto fuera Resend. (Variable de entorno)
+- Se utilizó este comando para crear clases de correos `php artisan make:mail SendQuote`
+- Definimos en `config/mail.php` un ``from`` global. De este modo, no hay que especificar nada en la función ``envelope`` y se va a utilizar el from por defecto del env.
+- Se tuvo que configurar el archivo ``config/app.php`` para ajustar la zona horaria `'timezone' => 'America/Bogota',` 
+
+
+
