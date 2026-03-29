@@ -35,19 +35,6 @@ This will automatically fix style issues in PHP files.
 Before making a commit, it is recommended to run Pint to ensure that the code follows the project style.
 
 ---
-## Prettier – Code Formatter
-
-All team members must install the Prettier – Code Formatter extension in Visual Studio Code.
-
-Prettier will be used to maintain consistent formatting for:
-
-- HTML  
-- JavScript 
-- CSS
-
-But in our project we only will use prettier to format CSS.
-
----
 
 # 2. Naming Conventions
 
