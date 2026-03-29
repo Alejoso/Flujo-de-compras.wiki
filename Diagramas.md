@@ -12,5 +12,5 @@
 
 # Diagrama de estados
 
-<img width="1845" height="600" alt="image" src="https://github.com/user-attachments/assets/c1626600-c47f-43c5-b695-9e5fc93c03a2" />
+<img width="1845" height="500" alt="image" src="https://github.com/user-attachments/assets/c1626600-c47f-43c5-b695-9e5fc93c03a2" />
 
