@@ -15,3 +15,4 @@
 
 <img width="1845" height="500" alt="image" src="https://github.com/user-attachments/assets/c1626600-c47f-43c5-b695-9e5fc93c03a2" />
 
+[Diagrama de estados](https://lucid.app/lucidchart/f07972d5-8ead-480b-9ecb-452ece6b4535/edit?invitationId=inv_55204794-6edf-42a3-ac02-f89db1590bc7&page=0_0#)
