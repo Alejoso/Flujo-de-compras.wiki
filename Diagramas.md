@@ -7,7 +7,7 @@
 <img width="2176" height="600" alt="image" src="https://github.com/user-attachments/assets/45815e87-8f3a-4843-bac9-e136606c04e1" />
 
 # Diagrama de clases
-<img width="2153" height="800" alt="image" src="https://github.com/user-attachments/assets/dd63ea9e-2d44-4f51-bc03-ea8343841cb7" />
+<img width="2153" height="600" alt="image" src="https://github.com/user-attachments/assets/dd63ea9e-2d44-4f51-bc03-ea8343841cb7" />
 
 [Diagrama de clases](https://lucid.app/lucidchart/92e41e05-b314-4e6c-ac44-dafeeef584a7/edit?viewport_loc=161%2C12%2C4268%2C2070%2C0_0&invitationId=inv_df7c0906-c6fa-416a-846f-583abf8386ac)
 
