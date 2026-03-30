@@ -8,6 +8,7 @@ App/Controllers/NotificationController → App/Mail/SendQuote → Template Blade
 
 ## 1. Controller
 Punto de entrada. Recibe el request, extrae los datos y dispara el correo.
+El correo se envía a todos los usuarios que tengan el campo _recibeNotificaciones_ con true.
 
 ## 2. SendQuote 
 Clase que encapsula toda la lógica del correo. Aquí se definen tres métodos claves:
@@ -23,6 +24,7 @@ Clase que encapsula toda la lógica del correo. Aquí se definen tres métodos c
 
 ## 3. Template Blade
 Aquí está el template que el correo va a utilizar. Se encuentra en la carpeta `views/components/mail`
+Este templete maneja el modo oscuro y el modo claro, para que en ambas condiciones se vea bien.
 
 | Componente | Responsabilidad |
 |---|---|
@@ -33,13 +35,21 @@ Aquí está el template que el correo va a utilizar. Se encuentra en la carpeta 
 | `footer.blade.php` | Pie de página con nombre de la app |
 | `notification.blade.php` | Es donde se unifican todas las vistas anteriores. Es aquí donde se usa `$viewData` y se modifican los textos del correo |
 
+## 4: ¿Dónde se configuran las personas a enviar la notificación?
+
+- notification.index es el lugar donde se pueden agregar o eliminar las personas a las que se les envían las notificaciones
+- Cuando se le da a un a crear, aparecerá un select con todos los usuarios que tengan _recibeNotificaciones_ como false.
+- El método save y destroy del NotificationController cumplen como función de poner el campo _recibeNotificaciones_  como true o false, respectivamente, del usuario seleccionado.
+
 # Configuracion realizada
 - Se hace el siguiente comando para instalar los drives de Resend `composer require resend/resend-php`
-- Se añadió la API key de Resend al env *RESEND_API_KEY=* (variable de entorno)
+- Se añadió la API key de Resend al env *RESEND_API_KEY* (variable de entorno)
 - Se configuró `MAIL_MAILER` para que el servicio por defecto fuera Resend. (Variable de entorno)
 - Se utilizó este comando para crear clases de correos `php artisan make:mail SendQuote`
 - Definimos en `config/mail.php` un ``from`` global. De este modo, no hay que especificar nada en la función ``envelope`` y se va a utilizar el from por defecto del env.
 - Se tuvo que configurar el archivo ``config/app.php`` para ajustar la zona horaria `'timezone' => 'America/Bogota',` 
+- Para configurar de dónde se mandan los correos, se cambia esta variable de entorno _MAIL_FROM_ADDRESS_
+- Para configurar el nombre que aparece en los correos, se cambia esta variable de entorno _MAIL_FROM_NAME_
 
 # Documentación de Laravel
 - [Laravel Resend config](https://laravel.com/docs/12.x/mail#resend-driver)
