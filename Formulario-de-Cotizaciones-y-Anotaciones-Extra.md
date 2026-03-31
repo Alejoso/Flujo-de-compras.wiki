@@ -202,8 +202,7 @@ php artisan db:seed
 
 | Rol | Email | Contrasena |
 |---|---|---|
-| Admin | admin@admin.com | password |
-| Tecnico | tecnico@admin.com | password |
+| Admin | simonSloan@gmail.com | administrador|
 
 ### Script SQL de prueba
 
@@ -323,3 +322,10 @@ VALUES
   -- Hidraulico - l
   (1, 4, 4, NOW(), NOW()), (2, 4, 4, NOW(), NOW()), (3, 4, 4, NOW(), NOW());
 ```
+
+#### Credenciales tras seed por SQL
+
+| Rol | Email | Contrasena |
+|---|---|---|
+| Admin | adminadmin@admin.com | password|
+| Tecnico| tecnico@admin.com | password|
