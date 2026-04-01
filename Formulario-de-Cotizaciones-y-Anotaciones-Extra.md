@@ -210,14 +210,14 @@ Alternativa al seeder de Laravel para poblar la base de datos directamente desde
 
 ```sql
 -- ============================================================
--- SEED COMPLETO - Flujo de Compras
+-- SEED COMPLETO - Flujo de Compras (datos reales)
 -- ============================================================
 
 -- 1. Usuarios (contrasena: "password")
 INSERT INTO users (name, email, email_verified_at, password, rol, cedula, sueldo, "numeroTelefono", "recibeNotificaciones", created_at, updated_at)
 VALUES
-  ('Admin Sistema', 'admin@admin.com',   NOW(), '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin',    '1000000001', 5000000, '3001234567', false, NOW(), NOW()),
-  ('Juan Trujillo', 'tecnico@admin.com', NOW(), '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'tecnico',  '1000000002', 3000000, '3009876543', true,  NOW(), NOW());
+  ('Admin Sistema', 'admin@admin.com',   NOW(), '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin',   '1000000001', 5000000, '3001234567', false, NOW(), NOW()),
+  ('Juan Trujillo', 'tecnico@admin.com', NOW(), '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'tecnico', '1000000002', 3000000, '3009876543', true,  NOW(), NOW());
 
 -- 2. Cliente
 INSERT INTO clientes (nombre, cedula, correo, celular, created_at, updated_at)
@@ -229,98 +229,59 @@ VALUES ('800987654-1', 'Materiales El Constructor', 'Pedro Gomez', '123456789', 
 
 -- 4. Proyecto
 INSERT INTO proyectos (nombre, direccion, ciudad, "costoTotal", estado, "clienteId", "creadoPor", created_at, updated_at)
-VALUES ('Renovacion Sede Principal', 'Calle 50 #30-10', 'Medellin', 85000000, 'En Negociacion', 1, 2, NOW(), NOW());
+VALUES ('Instalacion Electrica Sede Principal', 'Calle 50 #30-10', 'Medellin', 85000000, 'En Negociacion', 1, 2, NOW(), NOW());
 
 -- 5. Unidades de medida
 INSERT INTO unidad_medidas (nombre, abreviatura, created_at, updated_at)
 VALUES
-  ('Metro',          'm',   NOW(), NOW()),
-  ('Kilogramo',      'kg',  NOW(), NOW()),
-  ('Unidad',         'und', NOW(), NOW()),
-  ('Litro',          'l',   NOW(), NOW()),
-  ('Metro cuadrado', 'm2',  NOW(), NOW());
+  ('Metro', '100 m', NOW(), NOW());  -- id 1
 
--- 6. Tipos
+-- 6. Tipos (colores del alambre)
 INSERT INTO tipos (especificacion, created_at, updated_at)
 VALUES
-  ('Estructural', NOW(), NOW()),
-  ('Acabados',    NOW(), NOW()),
-  ('Electrico',   NOW(), NOW()),
-  ('Hidraulico',  NOW(), NOW());
+  ('Rojo',   NOW(), NOW()),  -- id 1
+  ('Negro',  NOW(), NOW()),  -- id 2
+  ('Blanco', NOW(), NOW()),  -- id 3
+  ('Verde',  NOW(), NOW());  -- id 4
 
 -- 7. Materiales
 INSERT INTO materiales (descripcion, created_at, updated_at)
 VALUES
-  ('Cemento',         NOW(), NOW()),
-  ('Arena',           NOW(), NOW()),
-  ('Varilla',         NOW(), NOW()),
-  ('Pintura',         NOW(), NOW()),
-  ('Tuberia PVC',     NOW(), NOW()),
-  ('Cable electrico', NOW(), NOW()),
-  ('Ladrillo',        NOW(), NOW()),
-  ('Vidrio',          NOW(), NOW());
+  ('Alambre #12', NOW(), NOW());  -- id 1
 
--- 8. Tipo_materiales (material + tipo)
+-- 8. Tipo_materiales (Alambre #12 en cada color)
 INSERT INTO tipo_materiales ("materialId", "tipoId", created_at, updated_at)
 VALUES
-  (1, 1, NOW(), NOW()),
-  (2, 1, NOW(), NOW()),
-  (3, 1, NOW(), NOW()),
-  (7, 1, NOW(), NOW()),
-  (4, 2, NOW(), NOW()),
-  (8, 2, NOW(), NOW()),
-  (6, 3, NOW(), NOW()),
-  (5, 4, NOW(), NOW());
+  (1, 1, NOW(), NOW()),  -- Alambre #12 Rojo
+  (1, 2, NOW(), NOW()),  -- Alambre #12 Negro
+  (1, 3, NOW(), NOW()),  -- Alambre #12 Blanco
+  (1, 4, NOW(), NOW());  -- Alambre #12 Verde
 
--- 9. Cantidades disponibles
+-- 9. Cantidades disponibles (en metros, múltiplos de 100 = 1 rollo)
 INSERT INTO cantidades (numero, created_at, updated_at)
 VALUES
-  ('1',    NOW(), NOW()),
-  ('5',    NOW(), NOW()),
-  ('10',   NOW(), NOW()),
-  ('25',   NOW(), NOW()),
-  ('50',   NOW(), NOW()),
-  ('100',  NOW(), NOW()),
-  ('500',  NOW(), NOW()),
-  ('1000', NOW(), NOW());
+  ('100', NOW(), NOW()),  -- id 1  (1 rollo)
+  ('200', NOW(), NOW()),  -- id 2  (2 rollos)
+  ('300', NOW(), NOW()),  -- id 3  (3 rollos)
+  ('400', NOW(), NOW()),  -- id 4  (4 rollos)
+  ('500', NOW(), NOW());  -- id 5  (5 rollos)
 
--- 10. Unidad_medida_cantidades
+-- 10. Unidad_medida_cantidades (metros disponibles por cada tipo/color)
 INSERT INTO unidad_medida_cantidades ("cantidadId", "unidadMedidaId", "tipoId", created_at, updated_at)
 VALUES
-  -- Estructural - m
+  -- Rojo
   (1, 1, 1, NOW(), NOW()), (2, 1, 1, NOW(), NOW()), (3, 1, 1, NOW(), NOW()),
-  (5, 1, 1, NOW(), NOW()), (6, 1, 1, NOW(), NOW()),
-  -- Estructural - kg
-  (1, 2, 1, NOW(), NOW()), (2, 2, 1, NOW(), NOW()), (4, 2, 1, NOW(), NOW()),
-  (5, 2, 1, NOW(), NOW()), (6, 2, 1, NOW(), NOW()), (7, 2, 1, NOW(), NOW()),
-  (8, 2, 1, NOW(), NOW()),
-  -- Estructural - und
-  (1, 3, 1, NOW(), NOW()), (2, 3, 1, NOW(), NOW()), (3, 3, 1, NOW(), NOW()),
-  (4, 3, 1, NOW(), NOW()), (5, 3, 1, NOW(), NOW()), (6, 3, 1, NOW(), NOW()),
-
-  -- Acabados - m2
-  (1, 5, 2, NOW(), NOW()), (2, 5, 2, NOW(), NOW()), (3, 5, 2, NOW(), NOW()),
-  (5, 5, 2, NOW(), NOW()), (6, 5, 2, NOW(), NOW()),
-  -- Acabados - l
-  (1, 4, 2, NOW(), NOW()), (2, 4, 2, NOW(), NOW()), (3, 4, 2, NOW(), NOW()),
-  (4, 4, 2, NOW(), NOW()),
-  -- Acabados - und
-  (1, 3, 2, NOW(), NOW()), (2, 3, 2, NOW(), NOW()), (3, 3, 2, NOW(), NOW()),
-
-  -- Electrico - m
+  (4, 1, 1, NOW(), NOW()), (5, 1, 1, NOW(), NOW()),
+  -- Negro
+  (1, 1, 2, NOW(), NOW()), (2, 1, 2, NOW(), NOW()), (3, 1, 2, NOW(), NOW()),
+  (4, 1, 2, NOW(), NOW()), (5, 1, 2, NOW(), NOW()),
+  -- Blanco
   (1, 1, 3, NOW(), NOW()), (2, 1, 3, NOW(), NOW()), (3, 1, 3, NOW(), NOW()),
-  (4, 1, 3, NOW(), NOW()), (5, 1, 3, NOW(), NOW()), (6, 1, 3, NOW(), NOW()),
-  -- Electrico - und
-  (1, 3, 3, NOW(), NOW()), (2, 3, 3, NOW(), NOW()), (3, 3, 3, NOW(), NOW()),
-
-  -- Hidraulico - m
+  (4, 1, 3, NOW(), NOW()), (5, 1, 3, NOW(), NOW()),
+  -- Verde
   (1, 1, 4, NOW(), NOW()), (2, 1, 4, NOW(), NOW()), (3, 1, 4, NOW(), NOW()),
-  (4, 1, 4, NOW(), NOW()), (5, 1, 4, NOW(), NOW()),
-  -- Hidraulico - und
-  (1, 3, 4, NOW(), NOW()), (2, 3, 4, NOW(), NOW()), (3, 3, 4, NOW(), NOW()),
-  (4, 3, 4, NOW(), NOW()),
-  -- Hidraulico - l
-  (1, 4, 4, NOW(), NOW()), (2, 4, 4, NOW(), NOW()), (3, 4, 4, NOW(), NOW());
+  (4, 1, 4, NOW(), NOW()), (5, 1, 4, NOW(), NOW());
+
 ```
 
 #### Credenciales tras seed por SQL
