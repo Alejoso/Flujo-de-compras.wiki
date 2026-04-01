@@ -33,6 +33,6 @@ Este sistema digitaliza y automatiza el proceso de cotización entre técnicos d
 |------|------------|
 | Backend | Laravel (PHP) |
 | Frontend | Blade / Laravel Views |
-| Base de datos | mysql|
+| Base de datos | postgreSQL |
 | OCR | Por definir |
 | Exportación | Excel / PDF / Dashboard |
