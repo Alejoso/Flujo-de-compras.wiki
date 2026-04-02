@@ -238,13 +238,14 @@ VALUES
 -- 5. Presentaciones
 INSERT INTO presentaciones (nombre, created_at, updated_at)
 VALUES
-  ('Rollo', NOW(), NOW());  -- id 1
+  ('Rollo',   NOW(), NOW()),  -- id 1
+  ('Unidad',  NOW(), NOW());  -- id 2
 
 -- 6. Unidades de medida
 INSERT INTO unidad_medidas (nombre, abreviatura, created_at, updated_at)
 VALUES
-  ('Metro',    'm',   NOW(), NOW()),  -- id 1
-  ('Pulgada',  'pulg', NOW(), NOW()); -- id 2
+  ('Metro',   'm',    NOW(), NOW()),  -- id 1
+  ('Pulgada', 'pulg', NOW(), NOW());  -- id 2
 
 -- 7. Tipos / Especificaciones
 INSERT INTO tipos (especificacion, created_at, updated_at)
@@ -258,8 +259,8 @@ VALUES
 -- 8. Materiales
 INSERT INTO materiales (descripcion, "presentacionId", created_at, updated_at)
 VALUES
-  ('Alambre #12',      1,    NOW(), NOW()),  -- id 1 (con presentacion: Rollo)
-  ('Tubo Conduit',     NULL, NOW(), NOW());  -- id 2 (sin presentacion)
+  ('Alambre #12',  1, NOW(), NOW()),  -- id 1 (presentacion: Rollo)
+  ('Tubo Conduit', 2, NOW(), NOW());  -- id 2 (presentacion: Unidad)
 
 -- 9. Tipo_materiales
 INSERT INTO tipo_materiales ("materialId", "tipoId", created_at, updated_at)
