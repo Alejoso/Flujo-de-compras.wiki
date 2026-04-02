@@ -219,68 +219,71 @@ VALUES
   ('Admin Sistema', 'admin@admin.com',   NOW(), '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin',   '1000000001', 5000000, '3001234567', false, NOW(), NOW()),
   ('Juan Trujillo', 'tecnico@admin.com', NOW(), '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'tecnico', '1000000002', 3000000, '3009876543', true,  NOW(), NOW());
 
--- 2. Cliente
+-- 2. Clientes
 INSERT INTO clientes (nombre, cedula, correo, celular, created_at, updated_at)
-VALUES ('Constructora Los Andes', '900123456', 'contacto@losandes.com', '3201112233', NOW(), NOW());
+VALUES
+  ('Constructora Los Andes',  '900123456', 'contacto@losandes.com',   '3201112233', NOW(), NOW()),  -- id 1
+  ('Edificios del Norte S.A', '900654321', 'info@edificiosnorte.com', '3157778899', NOW(), NOW());  -- id 2
 
 -- 3. Proveedor
 INSERT INTO proveedores (nit, nombre, "nombreAsesor", "numeroCuenta", created_at, updated_at)
 VALUES ('800987654-1', 'Materiales El Constructor', 'Pedro Gomez', '123456789', NOW(), NOW());
 
--- 4. Proyecto
+-- 4. Proyectos
 INSERT INTO proyectos (nombre, direccion, ciudad, "costoTotal", estado, "clienteId", "creadoPor", created_at, updated_at)
-VALUES ('Instalacion Electrica Sede Principal', 'Calle 50 #30-10', 'Medellin', 85000000, 'En Negociacion', 1, 2, NOW(), NOW());
+VALUES
+  ('Instalacion Electrica Sede Principal', 'Calle 50 #30-10',  'Medellin', 85000000,  'En Negociacion', 1, 2, NOW(), NOW()),  -- id 1
+  ('Remodelacion Torre Norte',             'Carrera 43 #12-5', 'Bogota',   120000000, 'En Ejecucion',   2, 2, NOW(), NOW());  -- id 2
 
--- 5. Unidades de medida
+-- 5. Presentaciones
+INSERT INTO presentaciones (nombre, created_at, updated_at)
+VALUES
+  ('Rollo', NOW(), NOW());  -- id 1
+
+-- 6. Unidades de medida
 INSERT INTO unidad_medidas (nombre, abreviatura, created_at, updated_at)
 VALUES
-  ('Metro', '100 m', NOW(), NOW());  -- id 1
+  ('Metro',    'm',   NOW(), NOW()),  -- id 1
+  ('Pulgada',  'pulg', NOW(), NOW()); -- id 2
 
--- 6. Tipos (colores del alambre)
+-- 7. Tipos / Especificaciones
 INSERT INTO tipos (especificacion, created_at, updated_at)
 VALUES
   ('Rojo',   NOW(), NOW()),  -- id 1
   ('Negro',  NOW(), NOW()),  -- id 2
   ('Blanco', NOW(), NOW()),  -- id 3
-  ('Verde',  NOW(), NOW());  -- id 4
+  ('Verde',  NOW(), NOW()),  -- id 4
+  ('PVC',    NOW(), NOW());  -- id 5
 
--- 7. Materiales
-INSERT INTO materiales (descripcion, created_at, updated_at)
+-- 8. Materiales
+INSERT INTO materiales (descripcion, "presentacionId", created_at, updated_at)
 VALUES
-  ('Alambre #12', NOW(), NOW());  -- id 1
+  ('Alambre #12',      1,    NOW(), NOW()),  -- id 1 (con presentacion: Rollo)
+  ('Tubo Conduit',     NULL, NOW(), NOW());  -- id 2 (sin presentacion)
 
--- 8. Tipo_materiales (Alambre #12 en cada color)
+-- 9. Tipo_materiales
 INSERT INTO tipo_materiales ("materialId", "tipoId", created_at, updated_at)
 VALUES
-  (1, 1, NOW(), NOW()),  -- Alambre #12 Rojo
-  (1, 2, NOW(), NOW()),  -- Alambre #12 Negro
-  (1, 3, NOW(), NOW()),  -- Alambre #12 Blanco
-  (1, 4, NOW(), NOW());  -- Alambre #12 Verde
+  (1, 1, NOW(), NOW()),  -- id 1: Alambre #12 Rojo
+  (1, 2, NOW(), NOW()),  -- id 2: Alambre #12 Negro
+  (1, 3, NOW(), NOW()),  -- id 3: Alambre #12 Blanco
+  (1, 4, NOW(), NOW()),  -- id 4: Alambre #12 Verde
+  (2, 5, NOW(), NOW());  -- id 5: Tubo Conduit PVC
 
--- 9. Cantidades disponibles (en metros, múltiplos de 100 = 1 rollo)
+-- 10. Cantidades
 INSERT INTO cantidades (numero, created_at, updated_at)
 VALUES
-  ('100', NOW(), NOW()),  -- id 1  (1 rollo)
-  ('200', NOW(), NOW()),  -- id 2  (2 rollos)
-  ('300', NOW(), NOW()),  -- id 3  (3 rollos)
-  ('400', NOW(), NOW()),  -- id 4  (4 rollos)
-  ('500', NOW(), NOW());  -- id 5  (5 rollos)
+  ('100', NOW(), NOW()),  -- id 1 (alambre: 100 m por rollo)
+  ('1/2', NOW(), NOW());  -- id 2 (tubo: 1/2 pulgada)
 
--- 10. Unidad_medida_cantidades (metros disponibles por cada tipo/color)
+-- 11. Unidad_medida_cantidades
 INSERT INTO unidad_medida_cantidades ("cantidadId", "unidadMedidaId", "tipoId", created_at, updated_at)
 VALUES
-  -- Rojo
-  (1, 1, 1, NOW(), NOW()), (2, 1, 1, NOW(), NOW()), (3, 1, 1, NOW(), NOW()),
-  (4, 1, 1, NOW(), NOW()), (5, 1, 1, NOW(), NOW()),
-  -- Negro
-  (1, 1, 2, NOW(), NOW()), (2, 1, 2, NOW(), NOW()), (3, 1, 2, NOW(), NOW()),
-  (4, 1, 2, NOW(), NOW()), (5, 1, 2, NOW(), NOW()),
-  -- Blanco
-  (1, 1, 3, NOW(), NOW()), (2, 1, 3, NOW(), NOW()), (3, 1, 3, NOW(), NOW()),
-  (4, 1, 3, NOW(), NOW()), (5, 1, 3, NOW(), NOW()),
-  -- Verde
-  (1, 1, 4, NOW(), NOW()), (2, 1, 4, NOW(), NOW()), (3, 1, 4, NOW(), NOW()),
-  (4, 1, 4, NOW(), NOW()), (5, 1, 4, NOW(), NOW());
+  (1, 1, 1, NOW(), NOW()),  -- Alambre Rojo:   100 m
+  (1, 1, 2, NOW(), NOW()),  -- Alambre Negro:  100 m
+  (1, 1, 3, NOW(), NOW()),  -- Alambre Blanco: 100 m
+  (1, 1, 4, NOW(), NOW()),  -- Alambre Verde:  100 m
+  (2, 2, 5, NOW(), NOW());  -- Tubo PVC:       1/2 pulg
 
 ```
 
