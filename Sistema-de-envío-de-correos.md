@@ -50,7 +50,7 @@ Este templete maneja el modo oscuro y el modo claro, para que en ambas condicion
 ## 5: ¿Dónde se configuran las personas a enviar la notificación?
 
 - notification.index es el lugar donde se pueden agregar o eliminar las personas a las que se les envían las notificaciones
-- Cuando se le da a un a crear, aparecerá un select con todos los usuarios que tengan _recibeNotificaciones_ como false.
+- Cuando se quiere agregar un usuario, aparecerá un select con todos los que tengan _recibeNotificaciones_ como false.
 - El método save y destroy del NotificationController cumplen como función de poner el campo _recibeNotificaciones_  como true o false, respectivamente, del usuario seleccionado.
 
 # Configuración realizada
