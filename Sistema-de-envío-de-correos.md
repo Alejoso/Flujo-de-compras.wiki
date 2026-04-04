@@ -1,7 +1,7 @@
 # Flujo general
 
 ```
-App/Controllers/Tecnico/CotizacionController.php → App/Services/SendQuoteService → App/Mail/SendQuote → Template Blade → Proveedor (Resend)
+App/Controllers/Tecnico/CotizacionController.php → App/Services/SendQuoteService → App/Mail/SendQuote → Template Blade → Proveedor Mail (Resend)
 ```
 
 # Flujo específico
