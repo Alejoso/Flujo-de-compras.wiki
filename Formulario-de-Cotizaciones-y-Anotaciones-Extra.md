@@ -78,27 +78,14 @@ Las filas se agregan y eliminan sin recargar la pagina (JavaScript vanilla). Al 
 
 Se ejecuta dentro de una transaccion Eloquent para garantizar consistencia:
 
-```
-1. Crear Cotizacion nueva
-   estado = 'Tecnico'
-   creadoPor = usuario autenticado
-
-2. Crear VersionCotizacion
-   numeroVersion = '1'
-   esLaMasReciente = true
-
-3. Crear PresentacionTipoMaterialVersionCotizacion por cada material del formulario
-   cantidad + presentacionTipoMaterialId + versionCotizacionId
-```
+1. Crear Cotizacion nueva — estado = `Tecnico`, creadoPor = usuario autenticado
+2. Crear VersionCotizacion — numeroVersion = `1`, esLaMasReciente = true
+3. Crear PresentacionTipoMaterialVersionCotizacion por cada material del formulario — cantidad + presentacionTipoMaterialId + versionCotizacionId
 
 Luego de la transaccion (fuera de ella, con sus propios try/catch):
 
-```
-4. Generar y guardar PDF en storage/public/
-   Ruta: proyecto_{id}/cotizacion_{num}/p{id}_c{num}_v{ver}.pdf
-
-5. Enviar notificacion por correo via SendQuoteService
-```
+4. Generar y guardar PDF en storage/public/ — Ruta: `proyecto_{id}/cotizacion_{num}/p{id}_c{num}_v{ver}.pdf`
+5. Enviar notificacion por correo via `SendMessageFactory`
 
 **Controlador:** `app/Http/Controllers/Tecnico/CotizacionController.php` — `store()`
 
@@ -138,66 +125,64 @@ Muestra todos los materiales incluidos en una version especifica:
 
 ---
 
-## 7. Edición de cotización (`tecnico.cotizacion.edit` + `update()`)
+## 7. Edicion de cotizacion (`tecnico.cotizacion.edit` + `update()`)
 
-Al editar una cotización **no se modifica la versión existente**, sino que se crea una **nueva versión** con los materiales actualizados. Esto preserva el historial completo de cambios.
+Al editar una cotizacion **no se modifica la version existente**, sino que se crea una **nueva version** con los materiales actualizados. Esto preserva el historial completo de cambios.
 
-### Formulario de edición (`edit()`)
+### Formulario de edicion (`edit()`)
 
-El formulario es idéntico al de creación, con la diferencia de que la tabla de materiales viene **precargada** con los materiales de la versión actual.
+El formulario es identico al de creacion, con la diferencia de que la tabla de materiales viene **precargada** con los materiales de la version actual.
 
 #### Datos que carga el controlador
 
 | Dato | Fuente |
 |---|---|
 | Proyecto | `Proyecto::findOrFail($projectId)` |
-| Versión actual | `VersionCotizacion` con todas las relaciones de materiales |
-| Catálogo de materiales (`tmData`) | Todos los `TipoMaterial` con presentaciones, construido por `CotizacionBuilder` |
-| Materiales precargados (`materialesVersion`) | Materiales de la versión actual, construido por `CotizacionBuilder` |
-
-El técnico puede modificar cantidades, eliminar materiales existentes y agregar nuevos usando el mismo buscador dinámico de la vista de creación.
+| Version actual | `VersionCotizacion` con todas las relaciones de materiales |
+| Catalogo de materiales (`tmData`) | Todos los `TipoMaterial` con presentaciones, construido por `CotizacionBuilder` |
+| Materiales precargados (`materialesVersion`) | Materiales de la version actual, construido por `CotizacionBuilder` |
 
 **Controlador:** `app/Http/Controllers/Tecnico/CotizacionController.php` — `edit()`
 **Vista:** `resources/views/tecnico/cotizacion/edit.blade.php`
 
-Las reglas son las mismas que en la creación:
+### Validacion (`UpdateCotizacionRequest`)
 
 | Campo | Regla |
 |---|---|
-| `materiales` | requerido, array, mínimo 1 elemento |
+| `materiales` | requerido, array, minimo 1 elemento |
 | `materiales.*.presentacionTipoMaterialId` | requerido, debe existir en `presentacion_tipo_materiales`, sin duplicados (`distinct`) |
-| `materiales.*.cantidad` | requerido, numérico, mínimo 0.01 |
+| `materiales.*.cantidad` | requerido, numerico, minimo 0.01 |
 
 **Archivo:** `app/Http/Requests/UpdateCotizacionRequest.php`
 
-### Lógica de guardado (`update()`)
+### Logica de guardado (`update()`)
 
 #### Paso 1 — Determinar PDF anterior
 
-Antes de la transacción, se obtiene la versión marcada como `esLaMasReciente` y se guarda su `pdfPath` si no es la versión 1 (la primera versión no tiene PDF anterior que eliminar).
+Antes de la transaccion, se obtiene la version marcada como `esLaMasReciente` y se guarda su `pdfPath` si no es la version 1.
 
-#### Paso 2 — Transacción (atómica)
+#### Paso 2 — Transaccion (atomica) → `crearNuevaVersion()`
 
-Se ejecuta dentro de una transacción para garantizar consistencia:
+Logica extraida al metodo privado `crearNuevaVersion(Cotizacion, array): int`:
 
-1. Cambiar estado de la cotización a 'Tecnico Editada'
+1. Cambiar estado de la cotizacion a `Tecnico Editada`
 2. Marcar todas las versiones anteriores como esLaMasReciente = false
-3. Crear nueva VersionCotizacion numeroVersion = count(versiones existentes) + 1, esLaMasReciente = true
-4. Crear PresentacionTipoMaterialVersionCotizacion por cada material del formulario cantidad + presentacionTipoMaterialId + versionCotizacionId
+3. Crear nueva VersionCotizacion — numeroVersion = count(versiones existentes) + 1, esLaMasReciente = true
+4. Crear PresentacionTipoMaterialVersionCotizacion por cada material
 
-Si la transacción falla, se muestra un mensaje de error y se redirige al historial de versiones.
+Si la transaccion falla, se muestra un mensaje de error y se redirige al historial.
 
-#### Paso 3 — Eliminar PDF anterior
+#### Paso 3 — Eliminar PDF anterior → `CotizacionPdfBuilder::eliminarPdfAnterior()`
 
-Fuera de la transacción, si existía un PDF de la versión anterior en storage, se elimina y se limpia el campo `pdfPath` de esa versión.
+Logica delegada a `CotizacionPdfBuilder`. Si existia un PDF de la version anterior en storage, lo elimina y limpia el campo `pdfPath` de esa version.
 
-#### Paso 4 — Generar nuevo PDF
+#### Paso 4 — Generar nuevo PDF → `CotizacionPdfBuilder::generarYGuardarPdf()`
 
-Se genera y guarda el PDF de la nueva versión usando `CotizacionPdfBuilder`. Si falla, la cotización queda guardada pero se muestra un mensaje de advertencia.
+Genera y guarda el PDF de la nueva version. Si falla, la cotizacion queda guardada pero se muestra un mensaje de advertencia.
 
-#### Paso 5 — Notificación por correo
+#### Paso 5 — Notificacion por correo → `enviarEmailEdicion()`
 
-Se envía un correo de notificación usando `SendMessageFactory`.
+Logica extraida al metodo privado `enviarEmailEdicion(Cotizacion, Proyecto, VersionCotizacion): void`. Envia correo via `SendMessageFactory`.
 
 **Controlador:** `app/Http/Controllers/Tecnico/CotizacionController.php` — `update()`
 
@@ -219,19 +204,19 @@ La columna **Cantidad** en el PDF se muestra como: `{cantidad} {presentacion} de
 
 ## 9. Rutas
 
-```
-GET    /tecnico/project                                              tecnico.project.index
-GET    /tecnico/project/{id}/cotizacion                             tecnico.cotizacion.index
-GET    /tecnico/project/{id}/cotizacion/create                      tecnico.cotizacion.create
-POST   /tecnico/project/{id}/cotizacion                             tecnico.cotizacion.store
-GET    /tecnico/project/{id}/cotizacion/{cotizacionId}/versiones    tecnico.cotizacion.versions
-GET    /tecnico/project/{id}/cotizacion/{versionId}                 tecnico.cotizacion.show
-GET    /tecnico/project/{id}/cotizacion/{versionId}/edit            tecnico.cotizacion.edit
-PATCH  /tecnico/project/{id}/cotizacion/{versionId}/update          tecnico.cotizacion.update
-GET    /tecnico/project/{id}/cotizacion/{versionId}/pdf             tecnico.cotizacion.pdfView
-GET    /tecnico/project/{id}/cotizacion/{versionId}/pdf/download    tecnico.cotizacion.pdfDownload
-GET    /materiales/buscar                                           tecnico.materiales.search
-```
+| Metodo | URL | Nombre |
+|---|---|---|
+| GET | `/tecnico/project` | `tecnico.project.index` |
+| GET | `/tecnico/project/{id}/cotizacion` | `tecnico.cotizacion.index` |
+| GET | `/tecnico/project/{id}/cotizacion/create` | `tecnico.cotizacion.create` |
+| POST | `/tecnico/project/{id}/cotizacion` | `tecnico.cotizacion.store` |
+| GET | `/tecnico/project/{id}/cotizacion/{cotizacionId}/versiones` | `tecnico.cotizacion.versions` |
+| GET | `/tecnico/project/{id}/cotizacion/{versionId}` | `tecnico.cotizacion.show` |
+| GET | `/tecnico/project/{id}/cotizacion/{versionId}/edit` | `tecnico.cotizacion.edit` |
+| PATCH | `/tecnico/project/{id}/cotizacion/{versionId}/update` | `tecnico.cotizacion.update` |
+| GET | `/tecnico/project/{id}/cotizacion/{versionId}/pdf` | `tecnico.cotizacion.pdfView` |
+| GET | `/tecnico/project/{id}/cotizacion/{versionId}/pdf/download` | `tecnico.cotizacion.pdfDownload` |
+| GET | `/materiales/buscar` | `tecnico.materiales.search` |
 
 Todas protegidas por el middleware `tecnico`.
 
@@ -254,7 +239,36 @@ Proyecto
 
 ---
 
-## 11. Seeder
+## 11. Arquitectura del controlador (`CotizacionController`)
+
+El controlador delega responsabilidades para evitar logica acumulada:
+
+| Responsabilidad | Clase |
+|---|---|
+| Construir datos para vistas (materiales, tmData) | `CotizacionBuilder` |
+| Generar, guardar y eliminar PDFs | `CotizacionPdfBuilder` |
+| Enviar correos | `SendMessageFactory` |
+| Textos y mensajes flash | `resources/lang/es/tecnico_cotizacion.php` |
+
+### Metodos privados del controlador
+
+| Metodo | Descripcion |
+|---|---|
+| `crearNuevaVersion(Cotizacion, array): int` | Transaccion de creacion de nueva version con sus materiales |
+| `enviarEmailEdicion(Cotizacion, Proyecto, VersionCotizacion): void` | Envio de correo de notificacion al editar |
+
+### Metodos de `CotizacionPdfBuilder`
+
+| Metodo | Descripcion |
+|---|---|
+| `generarYGuardarPdf(int, Proyecto): void` | Genera el PDF y lo guarda en storage |
+| `eliminarPdfAnterior(?string, ?VersionCotizacion): void` | Elimina el PDF anterior del storage |
+| `cargarVersionConRelaciones(int): VersionCotizacion` | Carga una version con todas sus relaciones |
+| `prepararDatosPdf(VersionCotizacion): array` | Prepara los datos para renderizar el PDF |
+
+---
+
+## 12. Seeder
 
 ### Comando
 
