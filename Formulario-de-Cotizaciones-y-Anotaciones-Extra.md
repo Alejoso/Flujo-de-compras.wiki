@@ -138,22 +138,68 @@ Muestra todos los materiales incluidos en una version especifica:
 
 ---
 
-## 7. Edicion (`tecnico.cotizacion.edit` + `update()`)
+## 7. Edición de cotización (`tecnico.cotizacion.edit` + `update()`)
 
-Al editar se crea una **nueva version** (no se modifica la existente). La logica es:
+Al editar una cotización **no se modifica la versión existente**, sino que se crea una **nueva versión** con los materiales actualizados. Esto preserva el historial completo de cambios.
 
-```
-1. Marcar todas las versiones anteriores como esLaMasReciente = false
-2. Cambiar estado de la cotizacion a 'Tecnico Editada'
-3. Crear nueva VersionCotizacion con numeroVersion = count(versiones) + 1
-4. Crear PresentacionTipoMaterialVersionCotizacion por cada material
-5. Eliminar el PDF de la version anterior del storage
-6. Generar nuevo PDF y guardarlo
-7. Enviar notificacion por correo
-```
+### Formulario de edición (`edit()`)
 
-**Controlador:** `app/Http/Controllers/Tecnico/CotizacionController.php` — `edit()` / `update()`
+El formulario es idéntico al de creación, con la diferencia de que la tabla de materiales viene **precargada** con los materiales de la versión actual.
+
+#### Datos que carga el controlador
+
+| Dato | Fuente |
+|---|---|
+| Proyecto | `Proyecto::findOrFail($projectId)` |
+| Versión actual | `VersionCotizacion` con todas las relaciones de materiales |
+| Catálogo de materiales (`tmData`) | Todos los `TipoMaterial` con presentaciones, construido por `CotizacionBuilder` |
+| Materiales precargados (`materialesVersion`) | Materiales de la versión actual, construido por `CotizacionBuilder` |
+
+El técnico puede modificar cantidades, eliminar materiales existentes y agregar nuevos usando el mismo buscador dinámico de la vista de creación.
+
+**Controlador:** `app/Http/Controllers/Tecnico/CotizacionController.php` — `edit()`
 **Vista:** `resources/views/tecnico/cotizacion/edit.blade.php`
+
+Las reglas son las mismas que en la creación:
+
+| Campo | Regla |
+|---|---|
+| `materiales` | requerido, array, mínimo 1 elemento |
+| `materiales.*.presentacionTipoMaterialId` | requerido, debe existir en `presentacion_tipo_materiales`, sin duplicados (`distinct`) |
+| `materiales.*.cantidad` | requerido, numérico, mínimo 0.01 |
+
+**Archivo:** `app/Http/Requests/UpdateCotizacionRequest.php`
+
+### Lógica de guardado (`update()`)
+
+#### Paso 1 — Determinar PDF anterior
+
+Antes de la transacción, se obtiene la versión marcada como `esLaMasReciente` y se guarda su `pdfPath` si no es la versión 1 (la primera versión no tiene PDF anterior que eliminar).
+
+#### Paso 2 — Transacción (atómica)
+
+Se ejecuta dentro de una transacción para garantizar consistencia:
+
+1. Cambiar estado de la cotización a 'Tecnico Editada'
+2. Marcar todas las versiones anteriores como esLaMasReciente = false
+3. Crear nueva VersionCotizacion numeroVersion = count(versiones existentes) + 1, esLaMasReciente = true
+4. Crear PresentacionTipoMaterialVersionCotizacion por cada material del formulario cantidad + presentacionTipoMaterialId + versionCotizacionId
+
+Si la transacción falla, se muestra un mensaje de error y se redirige al historial de versiones.
+
+#### Paso 3 — Eliminar PDF anterior
+
+Fuera de la transacción, si existía un PDF de la versión anterior en storage, se elimina y se limpia el campo `pdfPath` de esa versión.
+
+#### Paso 4 — Generar nuevo PDF
+
+Se genera y guarda el PDF de la nueva versión usando `CotizacionPdfBuilder`. Si falla, la cotización queda guardada pero se muestra un mensaje de advertencia.
+
+#### Paso 5 — Notificación por correo
+
+Se envía un correo de notificación usando `SendMessageFactory`.
+
+**Controlador:** `app/Http/Controllers/Tecnico/CotizacionController.php` — `update()`
 
 ---
 
