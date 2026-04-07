@@ -314,3 +314,18 @@ php artisan db:seed
 |---|---|---|
 | Admin | admin@admin.com | password |
 | Tecnico | tecnico@admin.com | password |
+
+## 13. Float vs Double Anotaciones
+
+En PHP, `double` no existe como tipo nativo para type hints. Aunque en la base de datos
+la columna se declare como `DOUBLE`, en PHP solo existe `float` — `double` es simplemente
+un alias interno del motor, no un tipo que se pueda declarar explícitamente.
+
+```php
+// Correcto — PHP acepta float como type hint
+public function getCostoTotal(): ?float { ... }
+public function setCostoTotal(?float $costoTotal): void { ... }
+
+// Error fatal — double no es un tipo válido en PHP
+public function getCostoTotal(): ?double { ... }
+public function setCostoTotal(?double $costoTotal): void { ... }
