@@ -7,7 +7,7 @@
 <img width="2176" height="600" alt="image" src="https://github.com/user-attachments/assets/45815e87-8f3a-4843-bac9-e136606c04e1" />
 
 # Diagrama de clases
-<img alt="Digrama de clases flujo de compra - Página 1 (6)" src="https://github.com/user-attachments/assets/ad02d456-fc94-40cb-ab9c-ad0a0da1825b" />
+<img alt="Digrama de clases flujo de compra - Página 1 (7)" src="https://github.com/user-attachments/assets/1942be03-3c70-4985-9fff-15762f098d71" />
 
 
 [Diagrama de clases](https://lucid.app/lucidchart/92e41e05-b314-4e6c-ac44-dafeeef584a7/edit?viewport_loc=161%2C12%2C4268%2C2070%2C0_0&invitationId=inv_df7c0906-c6fa-416a-846f-583abf8386ac)
